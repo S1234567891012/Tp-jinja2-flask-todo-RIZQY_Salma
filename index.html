@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des tâches{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h4 class="mb-3">Ajouter une tâche</h4>
+
+    <form action="{{ url_for('add') }}" method="post" class="row g-3">
+      <div class="col-md-8">
+        <input type="text" name="title" id="title" class="form-control" placeholder="Nouvelle tâche...">
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-success w-100">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<h4 class="mb-3">Mes tâches</h4>
+
+{% if tasks %}
+  <ul class="list-group shadow-sm">
+
+    {% for task in tasks %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      
+      <div>
+        {% if task.done %}
+          <span class="badge bg-success me-2">Terminé</span>
+          <span class="text-decoration-line-through text-muted">{{ task.title }}</span>
+        {% else %}
+          <span class="badge bg-warning text-dark me-2">En cours</span>
+          {{ task.title }}
+        {% endif %}
+      </div>
+
+      <div>
+        {% if not task.done %}
+          <a href="{{ url_for('done', task_id=task.id) }}" class="btn btn-sm btn-outline-primary">✔ Terminer</a>
+        {% endif %}
+        
+        <form action="{{ url_for('delete', task_id=task.id) }}" method="post" class="d-inline">
+          <button type="submit" class="btn btn-sm btn-outline-danger">🗑 Supprimer</button>
+        </form>
+      </div>
+
+    </li>
+    {% endfor %}
+  </ul>
+
+{% else %}
+  <p class="text-muted">Aucune tâche pour le moment.</p>
+{% endif %}
+
+{% endblock %}
